@@ -104,9 +104,11 @@ const QDATA = {"philosophy": {"1": ["q/philosophy/w1/p-1.jpg", "q/philosophy/w1/
 const PHASH = 'f504f9122aa32d02801bffeface4072b340a50aa5434e720ccd7964a9476ac47';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function unlock(){document.getElementById('gate').classList.add('hide');document.getElementById('app').style.visibility='visible';setTimeout(()=>document.getElementById('gate').remove(),450)}
+function hit(u){try{const i=new Image();i.referrerPolicy='no-referrer';i.src=u}catch(e){}}
+try{hit('https://hits.sh/maroteramega.github.io/taqyeemat/opens.svg')}catch(e){}
 async function tryPass(){
   const v = document.getElementById('pw').value.trim();
-  if(await sha(v) === PHASH){sessionStorage.setItem('unlocked','1');unlock();}
+  if(await sha(v) === PHASH){sessionStorage.setItem('unlocked','1');try{hit('https://hits.sh/maroteramega.github.io/taqyeemat/enters.svg')}catch(e){}unlock();}
   else{document.getElementById('gerr').textContent='كلمة المرور غير صحيحة، حاول مرة أخرى';document.getElementById('pw').value='';document.getElementById('pw').focus();}
 }
 document.getElementById('go').addEventListener('click',tryPass);
