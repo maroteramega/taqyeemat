@@ -121,7 +121,11 @@ if(sessionStorage.getItem('unlocked')) unlock(); else document.getElementById('p
 const $ = s => document.querySelector(s);
 let cur = {view:'home', sub:null, week:null, mode:'ans'};
 let q = '';
-function setMode(m){cur={view:'home',sub:null,week:null,mode:m};q='';$('#q').value='';render();window.scrollTo(0,0);}
+function navState(){return {view:cur.view,sub:cur.sub,week:cur.week,mode:cur.mode}}
+function applyState(s){cur={view:(s&&s.view)||'home',sub:(s&&s.sub)||null,week:(s&&s.week)||null,mode:(s&&s.mode)||'ans'};q='';$('#q').value='';render();window.scrollTo(0,0);}
+window.addEventListener('popstate',e=>{applyState(e.state)});
+history.replaceState(navState(),'');
+function setMode(m){cur={view:'home',sub:null,week:null,mode:m};q='';$('#q').value='';history.pushState(navState(),'');render();window.scrollTo(0,0);}
 function arW(w){const s=cur.sub?SUBJECTS.find(x=>x.id===cur.sub):null;return (s&&s.en)?('Week '+w):('الأسبوع '+w)}
 function escIn(s){return s}
 function sObj(){return SUBJECTS.find(x=>x.id===cur.sub)}
@@ -205,9 +209,9 @@ function render(){
     window.scrollTo(0,0);
   }
 }
-function home(){cur={view:'home',sub:null,week:null,mode:cur.mode};q='';$('#q').value='';render();}
-function go(id){cur={view:'subject',sub:id,week:null,mode:cur.mode};q='';$('#q').value='';render();window.scrollTo(0,0);}
-function goWeek(w){cur.week=w;cur.view='week';render();}
+function home(){cur={view:'home',sub:null,week:null,mode:cur.mode};q='';$('#q').value='';history.pushState(navState(),'');render();window.scrollTo(0,0);}
+function go(id){cur={view:'subject',sub:id,week:null,mode:cur.mode};q='';$('#q').value='';history.pushState(navState(),'');render();window.scrollTo(0,0);}
+function goWeek(w){cur.week=w;cur.view='week';history.pushState(navState(),'');render();}
 function showAll(){document.querySelectorAll('.a').forEach(e=>e.classList.add('shown'))}
 function hideAll(){document.querySelectorAll('.a').forEach(e=>e.classList.remove('shown'))}
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(cur.view!=='week')render()});
